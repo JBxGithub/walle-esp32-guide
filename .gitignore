@@ -1,0 +1,45 @@
+# === secrets / credentials ===
+config.yaml
+config.local.yaml
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+client_secret*.json
+auth.json
+token*.json
+*.secret
+
+# === logs / data ===
+logs/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.jsonl
+
+# === audio / media（生物特徵）===
+*.wav
+*.mp3
+*.m4a
+*.opus
+
+# === build 產物 ===
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+
+# === OS ===
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# === editor ===
+.vscode/
+.idea/

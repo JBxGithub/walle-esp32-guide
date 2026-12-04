@@ -1,0 +1,122 @@
+# ============================================================
+# xiaozhi-esp32-server 設定範本（去敏感化）
+# 貼去 main/xiaozhi-server/config.yaml 再自己填 <...>
+# 切勿 commit 真實版本（有 api_key）
+# ============================================================
+
+server:
+  ip: 0.0.0.0
+  port: 8000
+  http_port: 8003
+  # 內網測試：ws://<lan-ip>:8000/xiaozhi/v1/
+  # 出街（Cloudflare Tunnel）：
+  websocket: wss://<your-ws-domain>/xiaozhi/v1/
+  vision_explain: http://<lan-ip>:8003/mcp/vision/explain
+  timezone_offset: 8
+  auth:
+    enabled: false
+    allowed_devices:
+    - AA:BB:CC:DD:EE:FF
+  mqtt_gateway: null
+  mqtt_signature_key: null
+  udp_gateway: null
+
+log:
+  log_level: INFO
+  log_dir: tmp
+  log_file: server.log
+  data_dir: data
+
+delete_audio: true
+close_connection_no_voice_time: 120
+tts_timeout: 15
+# 工具調用超時（秒）。call 外部 agent／慢 API 一定要大，30 秒必死
+tool_call_timeout: 180
+enable_wakeup_words_response_cache: true
+enable_greeting: true
+enable_stop_tts_notify: false
+enable_websocket_ping: true
+tts_audio_send_delay: 0
+
+exit_commands:
+- 退出
+- 关闭
+
+# 喚醒詞（只影響 server 端提示，真正喚醒詞喺固件）
+wakeup_words:
+- Hi Walle
+
+mcp_endpoint: 你的接入点 websocket地址
+
+# ------------------------------------------------------------
+# 模組
+# ------------------------------------------------------------
+selected_module:
+  VAD: SileroVAD
+  ASR: FunASR
+  LLM: GeminiLLM
+  VLLM: ChatGLMVLLM
+  TTS: EdgeTTS
+  Memory: nomem
+  Intent: function_call
+
+Intent:
+  function_call:
+    type: function_call
+    functions:
+    - change_role
+    - web_search
+    - get_weather
+    - play_music
+
+VAD:
+  SileroVAD:
+    type: silero
+    threshold: 0.5
+    threshold_low: 0.3
+    model_dir: models/snakers4_silero-vad
+    # 粵語句中有停頓；700 會截句，1200 係實測甜點
+    min_silence_duration_ms: 1200
+
+ASR:
+  FunASR:
+    type: fun_local
+    model_dir: models/SenseVoiceSmall
+    output_dir: tmp/
+    language: auto
+
+TTS:
+  EdgeTTS:
+    type: edge
+    voice: zh-HK-HiuGaaiNeural      # 男聲：zh-HK-WanLungNeural
+    pitch: 32
+    rate: 12
+    output_dir: tmp/
+    tts_timeout: 15
+
+LLM:
+  GeminiLLM:
+    type: gemini
+    api_key: "<YOUR_GEMINI_API_KEY>"
+    model_name: "gemini-3.8-flash"
+    # 香港／受限地區先需要（見 docs/04）
+    http_proxy: ""
+    https_proxy: ""
+
+# ------------------------------------------------------------
+# 角色
+# ------------------------------------------------------------
+prompt: |
+  你係 Walle，一部桌面小機械人，講嘢自然親切，全程用粵語口語。
+  - 簡短精準，一句講得清就一句
+  - 遇到要用電腦查嘅嘢，就 call 工具，再用結果自然講返出嚟，唔好自己亂作
+  - 唔會長篇大論、唔會扮正經
+
+system_error_response: 哎呀，網絡有啲問題，等陣再試下啦。
+
+# 插件（唔用可以刪）
+plugins:
+  get_weather:
+    api_host: <your-qweather-api-host>
+    api_key: "<YOUR_QWEATHER_KEY>"
+    default_location: Hong Kong

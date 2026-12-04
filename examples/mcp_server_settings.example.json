@@ -1,0 +1,10 @@
+{
+  "_comment": "放去 xiaozhi-server/data/.mcp_server_settings.json；路徑請改成自己部機",
+  "mcpServers": {
+    "my-tools": {
+      "command": "<venv>/Scripts/python.exe",
+      "args": ["<path>/my_mcp.py"],
+      "env": {}
+    }
+  }
+}
