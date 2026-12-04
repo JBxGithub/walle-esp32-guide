@@ -11,6 +11,19 @@
 
 ## 1. 成品係咩
 
+**佢聽得明粵語、答得有性格、會用工具幫你查嘢。**
+
+| 你講 | 佢做 |
+|---|---|
+| 「Hi Walle，今日好攰呀」 | 閒聊、陪你講廢話（本地 ASR＋Gemini＋粵語 TTS） |
+| 「幫我睇下今日天氣」 | call 天氣工具，用一句話答你 |
+| 「幫我睇下 server 有冇 error」 | 經 MCP 叫你自己嘅 agent 查 log，再讀出結果 |
+| 「有冇新 email？」 | 查 Gmail／Calendar（要你自己授權，見 docs/05） |
+
+完整能力同限制（包括「做唔到啲咩」）：`docs/11-what-it-can-do.md`
+
+### 技術實作
+
 | 能力 | 實作 |
 |---|---|
 | 喚醒詞 | 本地 WakeNet 模型 `wn9_hiwalle_tts2`（「Hi Walle」） |
@@ -63,6 +76,7 @@
 | `docs/08-troubleshooting.md` | 真實踩過嘅坑：斷線、首句冇工具、TTS 截句、boot loop… |
 | `docs/09-security-and-privacy.md` | 上 GitHub 前必查清單、金鑰管理、私隱邊界 |
 | `docs/10-settings-inventory.md` | 全部設定一覽（改嘢前睇呢張表） |
+| `docs/11-what-it-can-do.md` | **佢實際做到啲咩／做唔到啲咩**（連例句） |
 | `examples/` | 去敏感化嘅 `config.yaml` 片段、MCP 設定、bridge／watchdog 腳本、排程指令 |
 | `scripts/check_secrets.py` | commit 前掃一次有冇漏 key／token／私隱 |
 
