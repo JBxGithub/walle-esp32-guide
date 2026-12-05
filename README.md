@@ -77,6 +77,7 @@
 | `docs/09-security-and-privacy.md` | 上 GitHub 前必查清單、金鑰管理、私隱邊界 |
 | `docs/10-settings-inventory.md` | 全部設定一覽（改嘢前睇呢張表） |
 | `docs/11-what-it-can-do.md` | **佢實際做到啲咩／做唔到啲咩**（連例句） |
+| `docs/12-support.md` | ☕ 支持（Stripe 打賞連結、錢用去邊、點樣唔用錢幫手） |
 | `examples/` | 去敏感化嘅 `config.yaml` 片段、MCP 設定、bridge／watchdog 腳本、排程指令 |
 | `scripts/check_secrets.py` | commit 前掃一次有冇漏 key／token／私隱 |
 
@@ -91,7 +92,21 @@
 
 ---
 
-## 5. 授權
+## 5. ☕ 支持（一杯咖啡）
+
+呢個 repo 免費、無廣告、無追蹤。如果佢幫到你，可以請我飲杯咖啡：
+
+| 貨幣 | 連結 |
+|---|---|
+| **HK$ 港幣** | https://buy.stripe.com/bJefZi0brdfecYl59r6Na00 |
+| **US$ 美元** | https://buy.stripe.com/00w00kcYd3EE4rP8lD6Na01 |
+
+> 純打賞，唔會解鎖任何功能。Stripe 托管，卡資料唔會經我。
+> 詳情同「唔想付錢都可以點幫手」：`docs/12-support.md`
+
+---
+
+## 6. 授權
 
 文件內容：CC BY 4.0。範例程式碼：MIT。
 上游專案各自授權：`xiaozhi-esp32`（MIT）、`xiaozhi-esp32-server`（MIT）、`gog` CLI（見其 repo）。
